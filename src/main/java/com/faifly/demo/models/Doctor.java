@@ -37,4 +37,7 @@ public class Doctor {
     @Column(nullable = false)
     private Boolean isDeleted = false;
 
+    public String getFullName() {
+        return firstName + " " + lastName;
+    }
 }
