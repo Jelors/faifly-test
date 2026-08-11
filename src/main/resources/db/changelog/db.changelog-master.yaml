@@ -1,1 +1,7 @@
 databaseChangeLog:
+  - include:
+      file: db/changelog/changes/01-create-doctors-table.yaml
+  - include:
+      file: db/changelog/changes/02-create-patients-table.yaml
+  - include:
+      file: db/changelog/changes/03-create-visits-table.yaml

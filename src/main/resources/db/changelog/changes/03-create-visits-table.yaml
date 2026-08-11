@@ -1,0 +1,53 @@
+databaseChangeLog:
+  - changeSet:
+      id: 03-create-visits-table
+      author: Andrii Honchar
+      changes:
+        - createTable:
+            tableName: visits
+            columns:
+              - column:
+                  name: id
+                  type: BIGINT
+                  autoIncrement: true
+                  constraints:
+                    primaryKey: true
+                    nullable: false
+
+              - column:
+                  name: start_date_time
+                  type: DATETIME
+                  constraints:
+                    nullable: false
+
+              - column:
+                  name: end_date_time
+                  type: DATETIME
+                  constraints:
+                    nullable: false
+
+              - column:
+                  name: patient_id
+                  type: BIGINT
+
+              - column:
+                  name: doctor_id
+                  type: BIGINT
+
+        - addForeignKeyConstraint:
+            baseTableName: visits
+            baseColumnNames: patient_id
+            constraintName: fk_visit_patient
+            referencedTableName: patients
+            referencedColumnNames: id
+            onDelete: RESTRICT
+            onUpdate: CASCADE
+
+        - addForeignKeyConstraint:
+            baseTableName: visits
+            baseColumnNames: doctor_id
+            constraintName: fk_visit_doctor
+            referencedTableName: doctors
+            referencedColumnNames: id
+            onDelete: RESTRICT
+            onUpdate: CASCADE
