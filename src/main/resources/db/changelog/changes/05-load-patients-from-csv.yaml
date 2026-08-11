@@ -1,0 +1,21 @@
+databaseChangeLog:
+  - changeSet:
+      id: 05-load-patients-from-csv
+      author: Andrii Honchar
+      changes:
+        - loadData:
+            tableName: patients
+            file: db/changelog/data/patients.csv
+            separator: ","
+            columns:
+              - column:
+                  name: first_name
+                  type: STRING
+
+              - column:
+                  name: last_name
+                  type: STRING
+
+              - column:
+                  name: is_deleted
+                  type: BOOLEAN

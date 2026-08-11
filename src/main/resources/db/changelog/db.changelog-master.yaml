@@ -5,3 +5,9 @@ databaseChangeLog:
       file: db/changelog/changes/02-create-patients-table.yaml
   - include:
       file: db/changelog/changes/03-create-visits-table.yaml
+  - include:
+      file: db/changelog/changes/04-load-doctors-from-csv.yaml
+  - include:
+      file: db/changelog/changes/05-load-patients-from-csv.yaml
+  - include:
+      file: db/changelog/changes/06-load-visits-from-csv.yaml

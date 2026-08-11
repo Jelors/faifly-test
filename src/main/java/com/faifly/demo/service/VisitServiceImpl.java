@@ -24,7 +24,7 @@ public class VisitServiceImpl implements VisitService {
 
     @Override
     @Transactional
-    public VisitResponseDto scheduleVisit(CreateVisitRequestDto visitRequestDto) {
+    public VisitResponseDto createVisit(CreateVisitRequestDto visitRequestDto) {
         if (visitRequestDto.getStart().isAfter(visitRequestDto.getEnd())
                 || visitRequestDto.getStart().isEqual(visitRequestDto.getEnd())
         ) {

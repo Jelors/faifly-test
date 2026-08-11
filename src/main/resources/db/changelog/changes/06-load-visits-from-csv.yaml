@@ -1,0 +1,25 @@
+databaseChangeLog:
+  - changeSet:
+      id: 06-load-visits-from-csv
+      author: Andrii Honchar
+      changes:
+        - loadData:
+            tableName: visits
+            file: db/changelog/data/visits.csv
+            separator: ","
+            columns:
+              - column:
+                  name: start_date_time
+                  type: DATETIME
+
+              - column:
+                  name: end_date_time
+                  type: DATETIME
+
+              - column:
+                  name: patient_id
+                  type: BIGINT
+
+              - column:
+                  name: doctor_id
+                  type: BIGINT

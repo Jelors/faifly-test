@@ -1,0 +1,25 @@
+databaseChangeLog:
+  - changeSet:
+      id: 04-load-doctors-from-csv
+      author: Andrii Honchar
+      changes:
+        - loadData:
+            tableName: doctors
+            file: db/changelog/data/doctors.csv
+            separator: ","
+            columns:
+              - column:
+                  name: first_name
+                  type: STRING
+
+              - column:
+                  name: last_name
+                  type: STRING
+
+              - column:
+                  name: time_zone
+                  type: STRING
+
+              - column:
+                  name: is_deleted
+                  type: BOOLEAN

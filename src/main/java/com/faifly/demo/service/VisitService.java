@@ -4,5 +4,5 @@ import com.faifly.demo.dto.CreateVisitRequestDto;
 import com.faifly.demo.dto.VisitResponseDto;
 
 public interface VisitService {
-    VisitResponseDto scheduleVisit(CreateVisitRequestDto visitRequestDto);
+    VisitResponseDto createVisit(CreateVisitRequestDto visitRequestDto);
 }
