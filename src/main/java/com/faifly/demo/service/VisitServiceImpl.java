@@ -32,7 +32,7 @@ public class VisitServiceImpl implements VisitService {
         }
 
         boolean hasOverlap = visitRepository.existsOverlappingVisit(
-                Long.valueOf(visitRequestDto.getDoctorId()),
+                visitRequestDto.getDoctorId(),
                 visitRequestDto.getStart(),
                 visitRequestDto.getEnd()
         );
@@ -41,10 +41,10 @@ public class VisitServiceImpl implements VisitService {
             throw new IllegalStateException("The doctor already has an appointment scheduled for this time.");
         }
 
-        Doctor doctor = doctorRepository.findById(Long.valueOf(visitRequestDto.getDoctorId()))
+        Doctor doctor = doctorRepository.findById(visitRequestDto.getDoctorId())
                 .orElseThrow(() -> new IllegalArgumentException("Doctor not found!"));
 
-        Patient patient = patientRepository.findById(Long.valueOf(visitRequestDto.getPatientId()))
+        Patient patient = patientRepository.findById(visitRequestDto.getPatientId())
                 .orElseThrow(() -> new IllegalArgumentException("Patient not found!"));
 
         Visit visit = visitMapper.toModel(visitRequestDto);
